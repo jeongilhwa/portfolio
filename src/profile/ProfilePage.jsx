@@ -1,6 +1,20 @@
 ﻿import { useLayoutEffect } from 'react';
 import FeaturedProject from './FeaturedProject.jsx';
+import LinkedInProfile from './LinkedInProfile.jsx';
 import './profile.css';
+import './linkedin.css';
+
+function ViewSwitch({ linkedin }) {
+  const otherView = new URL(window.location.href);
+  otherView.hash = '';
+  if (linkedin) otherView.searchParams.delete('view');
+  else otherView.searchParams.set('view', 'linkedin');
+  return (
+    <a className="view-switch" href={otherView.pathname + otherView.search}>
+      {linkedin ? '프로젝트 스타일' : '링크드인 스타일'}
+    </a>
+  );
+}
 
 function SiteHeader({ profile }) {
   return (
@@ -14,16 +28,17 @@ function SiteHeader({ profile }) {
           <a href="#projects">프로젝트</a>
           <a href="#about">개발자 소개</a>
         </nav>
+        <ViewSwitch linkedin={false} />
       </div>
     </header>
   );
 }
 
-function ProjectList({ projects }) {
-  if (!projects.length) return null;
+function ProjectList({ projects, title = '다른 프로젝트', id }) {
   return (
-    <section className="other-projects">
-      <h2>다른 프로젝트</h2>
+    <section className="other-projects" id={id}>
+      <h2>{title}</h2>
+      {!projects.length && <p>등록된 프로젝트가 없습니다.</p>}
       <ul>
         {projects.map(project => (
           <li key={project.id}>
@@ -41,6 +56,7 @@ function ProjectList({ projects }) {
     </section>
   );
 }
+
 
 function Developer({ profile, skills }) {
   return (
@@ -63,12 +79,15 @@ function Developer({ profile, skills }) {
 export default function ProfilePage({ data }) {
   const { profile, projects, skills, orbitalProjects, orbitalCore } = data;
   const [featured, ...others] = projects;
+  const linkedin = new URLSearchParams(window.location.search).get('view') === 'linkedin';
 
   useLayoutEffect(() => {
-    document.title = profile.name + ' · 프로젝트 포트폴리오';
+    document.title = profile.name + (linkedin ? ' · 개발자 프로필' : ' · 프로젝트 포트폴리오');
     const anchor = window.location.hash.slice(1);
     if (anchor) document.getElementById(anchor)?.scrollIntoView();
-  }, [profile.name]);
+  }, [profile.name, linkedin]);
+
+  if (linkedin) return <LinkedInProfile data={data} viewSwitch={<ViewSwitch linkedin />} />;
 
   return (
     <>
@@ -77,7 +96,7 @@ export default function ProfilePage({ data }) {
         {featured
           ? <FeaturedProject project={featured} orbitalProjects={orbitalProjects} orbitalCore={orbitalCore} />
           : <section id="projects" className="feature"><div><h1>프로젝트</h1><p>등록된 프로젝트가 없습니다.</p></div></section>}
-        <ProjectList projects={others} />
+        {others.length > 0 && <ProjectList projects={others} />}
         <Developer profile={profile} skills={skills} />
       </main>
     </>

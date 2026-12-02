@@ -1,0 +1,119 @@
+import useCardArrival from './useCardArrival.js';
+
+function ProfileImage({ className, image }) {
+  const { src, alt, width, height } = image;
+  return <img className={className} src={src} alt={alt} width={width} height={height} />;
+}
+
+function ProfileCard({ profile }) {
+  const { cardRef, intro } = useCardArrival();
+  return (
+    <>
+      {intro && <div className="profile-backdrop" aria-hidden="true" />}
+      <section
+        id="profile"
+        className={'profile panel' + (intro ? ' arriving' : '')}
+        aria-labelledby="name"
+        ref={cardRef}
+        style={intro}
+      >
+        <div className="profile-content">
+          <ProfileImage className="banner" image={profile.banner} />
+          <div className="identity">
+            <ProfileImage className="portrait" image={profile.portrait} />
+            <div className="identity-row">
+              <div>
+                <h1 id="name">{profile.name}</h1>
+                <p className="headline">{profile.headline}</p>
+                <p className="handle">{profile.handle}</p>
+              </div>
+              <div className="actions">
+                <a className="button primary" href={profile.githubUrl}>
+                  GitHub 프로필 <span aria-hidden="true">↗</span>
+                </a>
+                <a className="button" href="#projects">프로젝트 보기</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+const sections = [
+  { id: 'about', title: '소개' },
+  { id: 'projects', title: '프로젝트' },
+  { id: 'skills', title: '기술 스택', navLabel: '기술' }
+];
+
+function ProfileHeader({ profile, viewSwitch }) {
+  return (
+    <header className="topbar">
+      <div className="wrap">
+        <a className="brand" href="#profile">
+          <span className="monogram" aria-hidden="true">{profile.monogram}</span>
+          {profile.name}
+        </a>
+        <nav aria-label="프로필 메뉴">
+          {sections.map(({ id, title, navLabel }) => (
+            <a href={'#' + id} key={id}>{navLabel ?? title}</a>
+          ))}
+        </nav>
+        {viewSwitch}
+      </div>
+    </header>
+  );
+}
+
+function ProfileSection({ id, title, children }) {
+  return (
+    <section className="panel section" id={id} aria-labelledby={id + '-title'}>
+      <h2 id={id + '-title'}>{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function ProjectLink({ project }) {
+  return (
+    <a className="project" href={project.href}>
+      <span className="orbit" aria-hidden="true"><i /></span>
+      <span>
+        <strong>{project.name}</strong>
+        <small>{project.description}</small>
+      </span>
+      <span className="arrow" aria-hidden="true">→</span>
+    </a>
+  );
+}
+
+export default function LinkedInProfile({ data, viewSwitch }) {
+  const { profile, projects, skills } = data;
+
+  return (
+    <div className="linkedin-view">
+      <ProfileHeader profile={profile} viewSwitch={viewSwitch} />
+      <main className="wrap">
+        <ProfileCard profile={profile} />
+        <div className="cards">
+          <div className="column">
+            <ProfileSection id="about" title="소개"><p>{profile.about}</p></ProfileSection>
+            <ProfileSection id="projects" title="프로젝트">
+              {projects.length ? projects.map(project => (
+                <ProjectLink key={project.id} project={project} />
+              )) : <p>등록된 프로젝트가 없습니다.</p>}
+            </ProfileSection>
+          </div>
+          <ProfileSection id="skills" title="기술 스택">
+            {skills.length ? (
+              <ul className="tags" aria-label="사용 기술">
+                {skills.map(skill => <li key={skill}>{skill}</li>)}
+              </ul>
+            ) : <p>등록된 기술이 없습니다.</p>}
+          </ProfileSection>
+        </div>
+      </main>
+    </div>
+  );
+}
