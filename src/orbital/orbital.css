@@ -1,0 +1,195 @@
+body:has(.orbital) {
+  margin: 0;
+  background: #080f1b;
+  color: #e2e8f0;
+}
+
+.orbital {
+  box-sizing: border-box;
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+  font-family: system-ui, sans-serif;
+}
+.orbital *, .orbital *::before, .orbital *::after { box-sizing: border-box; }
+.orbital header, .orbital footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #9bb6cc;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.orbital button, .orbital a { font: inherit; cursor: pointer; }
+.orbital button {
+  padding: 10px 14px;
+  border: 1px solid #52718b;
+  border-radius: 8px;
+  background: #172b40;
+  color: #e2e8f0;
+}
+.orbital button:disabled { opacity: .55; cursor: default; }
+.orbital :focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+.orbital .stage {
+  container-type: size;
+  position: relative;
+  height: clamp(420px, 75vh, 760px);
+  margin: 16px 0;
+  overflow: hidden;
+  border: 1px solid #25394c;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at center, #1b3048, #0c1625 50%, #070d17 90%);
+}
+.orbital #nodes { --node-size: clamp(44px, 20cqmin, 125px); }
+.orbital #nodes.dense { --node-size: clamp(44px, 15cqmin, 125px); }
+.orbital .ray {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(45px, calc(50cqmin - var(--node-size) / 2 - 12px));
+  height: 1px;
+  background: #527b99a6;
+  transform: rotate(var(--angle));
+  transform-origin: left center;
+  animation: orbit-spread 3s var(--delay) cubic-bezier(.16, 1, .3, 1) both;
+}
+.orbital .core, .orbital .node {
+  position: absolute;
+  aspect-ratio: 1;
+  border: 1px solid #83c1e4;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 20%, #29465d, #101c2e 80%);
+  color: #e2e8f0;
+  text-align: center;
+}
+.orbital .core {
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  width: clamp(84px, 19vw, 170px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.orbital .core strong { font-size: clamp(15px, 3vw, 28px); }
+.orbital .core small { color: #9bc4da; font-size: 9px; }
+.orbital .node {
+  top: 50%;
+  left: 100%;
+  width: var(--node-size);
+  padding: 0;
+  border-color: #55738c;
+  transform: translate(-50%, -50%);
+}
+.orbital .node-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: clamp(9px, 1.5vw, 12px);
+  overflow-wrap: anywhere;
+  transform: rotate(calc(0deg - var(--angle)));
+  animation: orbit-label 3s var(--delay) cubic-bezier(.16, 1, .3, 1) both;
+}
+.orbital .node b { color: #a5dafa; font-size: 24px; }
+.orbital .node:hover, .orbital .node:focus-visible { background: #26465e; border-color: #bae6fd; }
+@keyframes orbit-spread {
+  from { opacity: .2; transform: rotate(calc(var(--angle) - 1turn)) scale(.16); }
+  to { opacity: 1; transform: rotate(var(--angle)) scale(1); }
+}
+@keyframes orbit-label {
+  from { transform: rotate(calc(1turn - var(--angle))); }
+  to { transform: rotate(calc(0deg - var(--angle))); }
+}
+.orbital .overlay { position: absolute; inset: 0; z-index: 5; background: #050a1355; }
+.orbital .window {
+  position: absolute;
+  inset: 6%;
+  display: flex;
+  flex-direction: column;
+  animation: orbital-open .65s cubic-bezier(.16, 1, .3, 1) both;
+}
+.orbital .window.closing { animation: orbital-close .42s ease-in both; }
+@keyframes orbital-open {
+  from { transform: translate(var(--mx), var(--my)) scale(.15); opacity: .3; }
+  to { transform: translate(0, 0) scale(1); opacity: 1; }
+}
+@keyframes orbital-close {
+  to { transform: translate(var(--mx), var(--my)) scale(.15); opacity: 0; }
+}
+.orbital .browser {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 12px 12px 0 0;
+  background: #dce5ee;
+  color: #334155;
+  font-size: 12px;
+}
+.orbital .address { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.orbital .browser button { padding: 6px 12px; }
+.orbital .perspective { flex: 1; min-height: 0; perspective: 1500px; }
+.orbital .card { position: relative; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.22, .75, .25, 1); }
+.orbital .card.flipped { transform: rotateY(180deg); }
+.orbital .face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0 0 12px 12px;
+  backface-visibility: hidden;
+}
+.orbital .front { background: #f8fafc; color: #172033; }
+.orbital .back {
+  gap: 8px;
+  overflow: auto;
+  padding: clamp(12px, 4vw, 36px);
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg, #1d3249, #0c1727);
+}
+.orbital .back h2, .orbital .back p { margin: 0; }
+.orbital .back h3 { margin: 8px 0 0; font-size: 11px; letter-spacing: 1px; color: #9bbbd3; }
+.orbital .back a { color: #b4dbf7; overflow-wrap: anywhere; }
+.orbital .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.orbital .chip { padding: 6px 10px; border: 1px solid #4b657c; border-radius: 6px; background: #243950; font-size: 12px; }
+.orbital .preview { flex: 1; min-height: 0; overflow: auto; }
+.orbital .preview iframe { display: block; width: 100%; height: 100%; border: 0; }
+.orbital .sample { min-height: 100%; padding: 5%; cursor: pointer; }
+.orbital .sample h2 { margin: 12px 0; font-size: clamp(24px, 5vw, 48px); }
+.orbital .sample p { color: #56667b; }
+.orbital .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 24px 0; }
+.orbital .tiles div { padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: white; font-size: 12px; }
+.orbital .tiles b { display: block; font-size: 25px; }
+.orbital .flip { margin: 10px; padding: 12px; }
+.orbital .back .flip { margin: auto 0 0; }
+.orbital .hint, .orbital .empty { color: #a2b4c8; font-size: 12px; }
+.orbital .empty { position: absolute; inset: auto 0 10%; text-align: center; }
+.orbital dialog {
+  width: min(450px, 90vw);
+  max-height: 90vh;
+  border: 1px solid #52718b;
+  border-radius: 12px;
+  background: #172b40;
+  color: #e2e8f0;
+}
+.orbital dialog label { display: block; margin: 10px 0; }
+.orbital dialog input { display: block; width: 100%; padding: 9px; margin-top: 4px; font: inherit; }
+.orbital dialog::backdrop { background: #0009; }
+@media (prefers-reduced-motion: reduce) {
+  .orbital *, .orbital *::before, .orbital *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: 0s !important; }
+}
+@media (max-width: 480px) {
+  .orbital { padding: 10px; }
+  .orbital .window { inset: 3%; }
+  .orbital .browser { font-size: 10px; }
+  .orbital .back { font-size: 13px; }
+  .orbital .tiles { gap: 4px; }
+  .orbital .tiles div { padding: 7px; }
+  .orbital .node b { font-size: 18px; }
+}

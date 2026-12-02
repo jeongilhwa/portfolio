@@ -1,0 +1,98 @@
+{
+  "profile": {
+    "name": "Jeong Ilhwa",
+    "monogram": "ji",
+    "headline": "C# · .NET 개발자",
+    "handle": "@jeongilhwa",
+    "githubUrl": "https://github.com/jeongilhwa",
+    "about": "C#과 .NET으로 데스크톱 애플리케이션과 웹 API를 만듭니다. 실제 업무에서 마주치는 문제를 풀기 위해 Docker와 AI 개발 도구를 활용하고, 반복되는 작업을 자동화합니다.",
+    "banner": {
+      "src": "./banner.jfif",
+      "alt": "Practical C#/.NET Developer — 데스크톱, 웹 API, Docker와 AI 기반 개발",
+      "width": 1400,
+      "height": 349
+    },
+    "portrait": {
+      "src": "./jeongilhwa.jfif",
+      "alt": "Jeong Ilhwa 프로필 사진",
+      "width": 460,
+      "height": 460
+    }
+  },
+  "skills": ["C#", ".NET", "ASP.NET Core", "Web API", "EF Core", "Docker", "AI Tools"],
+  "projects": [
+    {
+      "id": "orbital-portfolio",
+      "name": "Orbital Portfolio",
+      "description": "궤도 위의 프로젝트를 선택해 미리보기와 기술 스택을 살펴보는 인터랙티브 포트폴리오 데모",
+      "href": "./orbital-portfolio.html"
+    }
+  ],
+  "orbitalCore": {
+    "title": "Portfolio",
+    "role": "SOFTWARE ENGINEER",
+    "stack": "C# · .NET · WEB"
+  },
+  "orbitalProjects": [
+    {
+      "id": "stackatlas",
+      "name": "StackAtlas",
+      "icon": "⌘",
+      "category": "Technology Encyclopedia",
+      "desc": "기술 스택과 프레임워크를 탐색하는 플랫폼 (예시).",
+      "tech": ["React", "TypeScript", "ASP.NET Core", "PostgreSQL"],
+      "url": "",
+      "git": ""
+    },
+    {
+      "id": "codexdesk",
+      "name": "CodexDesk",
+      "icon": "AI",
+      "category": "AI-powered Workspace",
+      "desc": "AI 에이전트와 동적 C# 컴파일 기반 워크스페이스 (예시).",
+      "tech": ["C#", "Blazor", "Roslyn", "WebView2", "Codex"],
+      "url": "",
+      "git": ""
+    },
+    {
+      "id": "jobflow",
+      "name": "JobFlow",
+      "icon": "↗",
+      "category": "Job Management",
+      "desc": "채용 공고와 지원 현황 관리 (예시).",
+      "tech": ["C#", "EF Core", "React"],
+      "url": "",
+      "git": ""
+    },
+    {
+      "id": "orderhub",
+      "name": "OrderHub",
+      "icon": "▤",
+      "category": "Order Management",
+      "desc": "실시간 주문 관리 시스템 (예시).",
+      "tech": ["C#", "SignalR", "SQL Server"],
+      "url": "",
+      "git": ""
+    },
+    {
+      "id": "devtools",
+      "name": "DevTools",
+      "icon": "{ }",
+      "category": "Developer Utilities",
+      "desc": "개발자 유틸리티 모음 (예시).",
+      "tech": ["C#", ".NET", "WinForms"],
+      "url": "",
+      "git": ""
+    },
+    {
+      "id": "about-me",
+      "name": "About Me",
+      "icon": "◎",
+      "category": "Software Engineer",
+      "desc": "개발 경험과 기술 역량 소개 (예시).",
+      "tech": ["C#", ".NET", "JavaScript"],
+      "url": "",
+      "git": ""
+    }
+  ]
+}
