@@ -14,10 +14,11 @@ function ProjectLink({ href }) {
   return <a href={href} target="_blank" rel="noopener noreferrer">{href}</a>;
 }
 
-export default function ProjectPreview({ project, trigger, onPin, onClose }) {
+export default function ProjectPreview({ project, trigger, centered = false, onPin, onClose }) {
   const [details, setDetails] = useState(false);
   const [closing, setClosing] = useState(false);
   const preview = useRef(null);
+  const windowRef = useRef(null);
   const closeButton = useRef(null);
   const frontButton = useRef(null);
   const backButton = useRef(null);
@@ -26,20 +27,27 @@ export default function ProjectPreview({ project, trigger, onPin, onClose }) {
 
   useLayoutEffect(() => {
     if (!trigger) return;
+    const dialog = windowRef.current;
+    if (centered) dialog.showModal();
     const node = trigger.getBoundingClientRect();
-    const stage = preview.current.parentElement.getBoundingClientRect();
-    preview.current.style.setProperty('--mx', ((node.x + node.width / 2) - (stage.x + stage.width / 2)) * 0.75 + 'px');
-    preview.current.style.setProperty('--my', ((node.y + node.height / 2) - (stage.y + stage.height / 2)) * 0.75 + 'px');
+    const bounds = centered ? document.documentElement : preview.current.parentElement;
+    const rect = bounds.getBoundingClientRect();
+    const centerX = centered ? bounds.clientWidth / 2 : rect.left + rect.width / 2;
+    const centerY = centered ? bounds.clientHeight / 2 : rect.top + rect.height / 2;
+    dialog.style.setProperty('--mx', (node.left + node.width / 2 - centerX) * 0.75 + 'px');
+    dialog.style.setProperty('--my', (node.top + node.height / 2 - centerY) * 0.75 + 'px');
     if (document.activeElement === trigger) closeButton.current.focus({ preventScroll: true });
-  }, [trigger]);
+    return () => { if (centered && dialog.open) dialog.close(); };
+  }, [centered, trigger]);
 
   useEffect(() => {
+    if (centered) return;
     function onKeyDown(event) {
       if (event.key === 'Escape') setClosing(true);
     }
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [centered]);
 
   useLayoutEffect(() => {
     if (details) backButton.current.focus({ preventScroll: true });
@@ -50,12 +58,21 @@ export default function ProjectPreview({ project, trigger, onPin, onClose }) {
     setDetails(true);
   }
 
+  const PreviewWindow = centered ? 'dialog' : 'div';
   return (
-    <div ref={preview} className="overlay" id="overlay" onClick={event => {
+    <div ref={preview} className={centered ? undefined : 'overlay'} id="overlay" onClick={event => {
       if (event.target === event.currentTarget) setClosing(true);
     }}>
-      <div className={'window' + (closing ? ' closing' : '')} role="dialog"
+      <PreviewWindow ref={windowRef} className={'window' + (centered ? ' viewport-preview' : '') + (closing ? ' closing' : '')}
+        role={centered ? undefined : 'dialog'}
         aria-label={project.name + ' 프로젝트 미리보기'}
+        onCancel={event => { event.preventDefault(); setClosing(true); }}
+        onClick={event => {
+          if (!centered || event.target !== event.currentTarget) return;
+          const box = event.currentTarget.getBoundingClientRect();
+          if (event.clientX < box.left || event.clientX > box.right ||
+              event.clientY < box.top || event.clientY > box.bottom) setClosing(true);
+        }}
         onAnimationEnd={event => {
           if (closing && event.target === event.currentTarget) onClose();
         }}>
@@ -95,7 +112,7 @@ export default function ProjectPreview({ project, trigger, onPin, onClose }) {
             </section>
           </div>
         </div>
-      </div>
+      </PreviewWindow>
     </div>
   );
 }

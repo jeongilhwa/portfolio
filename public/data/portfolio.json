@@ -24,8 +24,11 @@
     {
       "id": "orbital-portfolio",
       "name": "Orbital Portfolio",
-      "description": "궤도 위의 프로젝트를 선택해 미리보기와 기술 스택을 살펴보는 인터랙티브 포트폴리오 데모",
-      "href": "./orbital-portfolio.html"
+      "description": "궤도 위의 프로젝트를 선택해 실행 화면과 기술 스택을 살펴보세요.",
+      "href": "./orbital-portfolio.html",
+      "sourceUrl": "https://github.com/jeongilhwa/portfolio",
+      "preview": "orbital",
+      "technologies": ["React", "JavaScript", "CSS"]
     }
   ],
   "orbitalCore": {

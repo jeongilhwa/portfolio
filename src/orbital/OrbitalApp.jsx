@@ -3,12 +3,13 @@ import AddProjectDialog from './AddProjectDialog';
 import ProjectPreview from './ProjectPreview';
 import './orbital.css';
 
-export default function OrbitalApp({ projects, core }) {
+export default function OrbitalApp({ projects, core, embedded = false }) {
   const [added, setAdded] = useState([]);
   const [replay, setReplay] = useState(0);
   const [selection, setSelection] = useState(null);
   const [adding, setAdding] = useState(false);
   const hoverTimer = useRef(null);
+  const lastHover = useRef(null);
   const orbitSettled = useRef(false);
   const trigger = useRef(null);
   const allProjects = [...projects, ...added];
@@ -16,7 +17,7 @@ export default function OrbitalApp({ projects, core }) {
   useEffect(() => () => clearTimeout(hoverTimer.current), []);
 
   function open(project, button, pinned) {
-    clearTimeout(hoverTimer.current);
+    cancelHover();
     trigger.current = button;
     setSelection({ project, pinned });
   }
@@ -27,7 +28,7 @@ export default function OrbitalApp({ projects, core }) {
   }
 
   function replayOrbit() {
-    clearTimeout(hoverTimer.current);
+    cancelHover();
     orbitSettled.current = false;
     setSelection(null);
     setReplay(value => value + 1);
@@ -39,53 +40,76 @@ export default function OrbitalApp({ projects, core }) {
     replayOrbit();
   }
 
+  function queuePreview(event, project) {
+    if (event.pointerType !== 'mouse' || selection || (!embedded && !orbitSettled.current)) return;
+    const button = event.currentTarget;
+    // A closing modal can expose the same button under a stationary pointer.
+    // Wait for actual pointer movement before starting another preview.
+    const { clientX: x, clientY: y } = event;
+    if (embedded && !event.movementX && !event.movementY &&
+        lastHover.current?.button === button && lastHover.current.x === x && lastHover.current.y === y) return;
+    lastHover.current = { button, x, y };
+    if (hoverTimer.current !== null) return;
+    hoverTimer.current = setTimeout(() => {
+      hoverTimer.current = null;
+      open(project, button, false);
+    }, 240);
+  }
+
+  function cancelHover() {
+    clearTimeout(hoverTimer.current);
+    hoverTimer.current = null;
+  }
+
+  const stage = (
+    <div className="stage" id={embedded ? undefined : 'stage'} onPointerLeave={() => {
+      cancelHover();
+      if (!embedded && !selection?.pinned) setSelection(null);
+    }}>
+      <div key={replay} id={embedded ? undefined : 'nodes'} className={allProjects.length > 8 ? 'nodes dense' : 'nodes'}>
+        {allProjects.map((project, index) => (
+          <div key={project.id} className="ray" onAnimationEnd={event => {
+            if (event.animationName === 'orbit-spread' && index === allProjects.length - 1) {
+              orbitSettled.current = true;
+            }
+          }} style={{
+            '--angle': (index * 360 / allProjects.length - 90) + 'deg',
+            '--delay': index * 65 + 'ms'
+          }}>
+            <button className="node" aria-label={project.name}
+              onFocus={() => { if (selection) setSelection(null); }}
+              onPointerEnter={embedded ? undefined : event => queuePreview(event, project)}
+              onPointerMove={embedded ? event => queuePreview(event, project) : undefined}
+              onPointerLeave={cancelHover}
+              onClick={event => open(project, event.currentTarget, true)}>
+              <span className="node-label"><b>{project.icon}</b><span>{project.name}</span></span>
+            </button>
+          </div>
+        ))}
+      </div>
+      <div className="core">
+        <small>{core?.role}</small><strong>{core?.title || 'Portfolio'}</strong><small>{core?.stack}</small>
+      </div>
+      {!allProjects.length && <p className="empty">등록된 프로젝트가 없습니다.</p>}
+      {selection && <ProjectPreview key={selection.project.id} project={selection.project}
+        trigger={trigger.current} centered={embedded} onClose={closePreview}
+        onPin={() => setSelection({ ...selection, pinned: true })} />}
+    </div>
+  );
+
+  if (embedded) return <div className="orbital orbital-embedded">{stage}</div>;
+
   return (
     <main className="orbital">
       <header>
         <span>INTERACTIVE DEVELOPER PORTFOLIO</span>
         <button id="replay" onClick={replayOrbit}>↻ Replay</button>
       </header>
-      <div className="stage" id="stage" onPointerLeave={() => {
-        clearTimeout(hoverTimer.current);
-        if (!selection?.pinned) setSelection(null);
-      }}>
-        <div key={replay} id="nodes" className={allProjects.length > 8 ? 'dense' : ''}>
-          {allProjects.map((project, index) => (
-            <div key={project.id} className="ray" onAnimationEnd={event => {
-              if (event.animationName === 'orbit-spread' && index === allProjects.length - 1) {
-                orbitSettled.current = true;
-              }
-            }} style={{
-              '--angle': (index * 360 / allProjects.length - 90) + 'deg',
-              '--delay': index * 65 + 'ms'
-            }}>
-              <button className="node" aria-label={project.name}
-                onFocus={() => { if (selection) setSelection(null); }}
-                onPointerEnter={event => {
-                  if (event.pointerType !== 'mouse' || selection || !orbitSettled.current) return;
-                  const button = event.currentTarget;
-                  clearTimeout(hoverTimer.current);
-                  hoverTimer.current = setTimeout(() => open(project, button, false), 240);
-                }}
-                onPointerLeave={() => clearTimeout(hoverTimer.current)}
-                onClick={event => open(project, event.currentTarget, true)}>
-                <span className="node-label"><b>{project.icon}</b><span>{project.name}</span></span>
-              </button>
-            </div>
-          ))}
-        </div>
-        <div className="core">
-          <small>{core?.role}</small><strong>{core?.title || 'Portfolio'}</strong><small>{core?.stack}</small>
-        </div>
-        {!allProjects.length && <p className="empty">등록된 프로젝트가 없습니다.</p>}
-        {selection && <ProjectPreview key={selection.project.id} project={selection.project}
-          trigger={trigger.current} onClose={closePreview}
-          onPin={() => setSelection({ ...selection, pinned: true })} />}
-      </div>
+      {stage}
       <footer>
         <span id="count">{allProjects.length} PROJECTS</span>
         <button id="add" disabled={allProjects.length >= 12} onClick={() => {
-          clearTimeout(hoverTimer.current);
+          cancelHover();
           setSelection(null);
           setAdding(true);
         }}>＋ Add Project</button>

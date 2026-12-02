@@ -1,4 +1,4 @@
-body:has(.orbital) {
+body:has(main.orbital) {
   margin: 0;
   background: #080f1b;
   color: #e2e8f0;
@@ -42,8 +42,8 @@ body:has(.orbital) {
   border-radius: 18px;
   background: radial-gradient(ellipse at center, #1b3048, #0c1625 50%, #070d17 90%);
 }
-.orbital #nodes { --node-size: clamp(44px, 20cqmin, 125px); }
-.orbital #nodes.dense { --node-size: clamp(44px, 15cqmin, 125px); }
+.orbital .nodes { --node-size: clamp(44px, 20cqmin, 125px); }
+.orbital .nodes.dense { --node-size: clamp(44px, 15cqmin, 125px); }
 .orbital .ray {
   position: absolute;
   top: 50%;
@@ -181,6 +181,85 @@ body:has(.orbital) {
 .orbital dialog label { display: block; margin: 10px 0; }
 .orbital dialog input { display: block; width: 100%; padding: 9px; margin-top: 4px; font: inherit; }
 .orbital dialog::backdrop { background: #0009; }
+.orbital dialog.window.viewport-preview {
+  position: fixed;
+  inset: 0;
+  width: min(900px, calc(100% - 32px));
+  height: min(640px, calc(100dvh - 32px));
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  box-shadow: 0 24px 72px rgb(10 25 23 / 28%);
+}
+.orbital dialog.viewport-preview::backdrop { background: rgb(15 31 28 / 43%); }
+
+.orbital.orbital-embedded {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  color: #eff9fa;
+}
+.orbital-embedded .stage {
+  --orbit-node: clamp(56px, 18cqmin, 104px);
+  --orbit-inset: 17px;
+  height: var(--preview-height, 440px);
+  margin: 0;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.orbital-embedded .stage::before, .orbital-embedded .stage::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid #a4b8b0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.orbital-embedded .stage::before { width: calc(100cqmin - var(--orbit-node) - 2 * var(--orbit-inset)); }
+.orbital-embedded .stage::after { width: 45cqmin; z-index: -1; border-style: dashed; opacity: .54; }
+.orbital-embedded .nodes { --node-size: var(--orbit-node); }
+.orbital-embedded .nodes.dense { --node-size: clamp(44px, 14cqmin, 66px); }
+.orbital-embedded .ray {
+  width: calc(50cqmin - var(--orbit-node) / 2 - var(--orbit-inset));
+  background: #87a197;
+}
+.orbital-embedded .core {
+  width: clamp(86px, 25cqmin, 146px);
+  gap: 5px;
+  padding: 6px;
+  border-color: #254d42;
+  background: #21463c;
+  box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px #a4b8b0;
+}
+.orbital-embedded .core strong {
+  font: 600 clamp(17px, 4.5cqmin, 23px)/1.15 "Instrument Sans", system-ui, sans-serif;
+  letter-spacing: -.045em;
+}
+.orbital-embedded .core small {
+  color: #c4ded8;
+  font: 500 clamp(7px, 1.8cqmin, 9px)/1.25 ui-monospace, monospace;
+}
+.orbital-embedded .node {
+  border-color: #78988b;
+  background: var(--paper);
+  color: var(--ink);
+}
+.orbital-embedded .node-label {
+  gap: 3px;
+  padding-inline: 2px;
+  font-size: clamp(10px, 2.5cqmin, 14px);
+  font-weight: 600;
+}
+.orbital-embedded .node b { color: var(--accent); font-size: clamp(18px, 4.8cqmin, 28px); line-height: 1; }
+.orbital-embedded .node:is(:hover, :focus-visible) { border-color: var(--accent); background: #e1eee6; }
+.orbital-embedded .empty { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   .orbital *, .orbital *::before, .orbital *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: 0s !important; }
 }
