@@ -53,7 +53,7 @@ function ProfileHeader({ profile, viewSwitch }) {
       <div className="wrap">
         <a className="brand" href="#profile">
           <span className="monogram" aria-hidden="true">{profile.monogram}</span>
-          {profile.name}
+          {profile.portfolioTitle ?? profile.name}
         </a>
         <nav aria-label="프로필 메뉴">
           {sections.map(({ id, title, navLabel }) => (

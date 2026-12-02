@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import ProjectDetails from './ProjectDetails.jsx';
 
 function webUrl(value) {
   try {
@@ -14,43 +15,34 @@ function ProjectLink({ href }) {
   return <a href={href} target="_blank" rel="noopener noreferrer">{href}</a>;
 }
 
-export default function ProjectPreview({ project, trigger, centered = false, onPin, onClose }) {
+export default function ProjectPreview({ project, trigger, onPin, onClose }) {
   const [details, setDetails] = useState(false);
   const [closing, setClosing] = useState(false);
-  const preview = useRef(null);
   const windowRef = useRef(null);
   const closeButton = useRef(null);
   const frontButton = useRef(null);
-  const backButton = useRef(null);
+  const detailsTitle = useRef(null);
   const site = webUrl(project.url);
   const git = webUrl(project.git);
 
   useLayoutEffect(() => {
     if (!trigger) return;
     const dialog = windowRef.current;
-    if (centered) dialog.showModal();
+    dialog.showModal();
     const node = trigger.getBoundingClientRect();
-    const bounds = centered ? document.documentElement : preview.current.parentElement;
-    const rect = bounds.getBoundingClientRect();
-    const centerX = centered ? bounds.clientWidth / 2 : rect.left + rect.width / 2;
-    const centerY = centered ? bounds.clientHeight / 2 : rect.top + rect.height / 2;
+    const centerX = document.documentElement.clientWidth / 2;
+    const centerY = document.documentElement.clientHeight / 2;
     dialog.style.setProperty('--mx', (node.left + node.width / 2 - centerX) * 0.75 + 'px');
     dialog.style.setProperty('--my', (node.top + node.height / 2 - centerY) * 0.75 + 'px');
     if (document.activeElement === trigger) closeButton.current.focus({ preventScroll: true });
-    return () => { if (centered && dialog.open) dialog.close(); };
-  }, [centered, trigger]);
-
-  useEffect(() => {
-    if (centered) return;
-    function onKeyDown(event) {
-      if (event.key === 'Escape') setClosing(true);
-    }
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [centered]);
+    return () => { if (dialog.open) dialog.close(); };
+  }, [trigger]);
 
   useLayoutEffect(() => {
-    if (details) backButton.current.focus({ preventScroll: true });
+    if (details) {
+      detailsTitle.current.parentElement.scrollTop = 0;
+      detailsTitle.current.focus({ preventScroll: true });
+    }
   }, [details]);
 
   function showDetails() {
@@ -58,17 +50,12 @@ export default function ProjectPreview({ project, trigger, centered = false, onP
     setDetails(true);
   }
 
-  const PreviewWindow = centered ? 'dialog' : 'div';
   return (
-    <div ref={preview} className={centered ? undefined : 'overlay'} id="overlay" onClick={event => {
-      if (event.target === event.currentTarget) setClosing(true);
-    }}>
-      <PreviewWindow ref={windowRef} className={'window' + (centered ? ' viewport-preview' : '') + (closing ? ' closing' : '')}
-        role={centered ? undefined : 'dialog'}
+      <dialog ref={windowRef} className={'window viewport-preview' + (closing ? ' closing' : '')}
         aria-label={project.name + ' 프로젝트 미리보기'}
         onCancel={event => { event.preventDefault(); setClosing(true); }}
         onClick={event => {
-          if (!centered || event.target !== event.currentTarget) return;
+          if (event.target !== event.currentTarget) return;
           const box = event.currentTarget.getBoundingClientRect();
           if (event.clientX < box.left || event.clientX > box.right ||
               event.clientY < box.top || event.clientY > box.bottom) setClosing(true);
@@ -78,13 +65,21 @@ export default function ProjectPreview({ project, trigger, centered = false, onP
         }}>
         <div className="browser">
           <span aria-hidden="true">● ● ●</span><span className="address">{site || 'Sample preview'}</span>
+          {site && <a className="visit-site" href={site} target="_blank" rel="noopener noreferrer">
+            사이트 가기 <span aria-hidden="true">↗</span>
+          </a>}
           <button id="close" aria-label="닫기" ref={closeButton} onClick={() => setClosing(true)}>×</button>
         </div>
         <div className="perspective">
           <div className={'card' + (details ? ' flipped' : '')}>
             <section className="face front" inert={details}>
               <div className="preview">
-                {site ? <iframe title={project.name + ' website'} src={site}
+                {project.previewImage ? (
+                  <button type="button" className="preview-photo" onClick={showDetails}
+                    aria-label={project.name + ' 상세 정보 보기'}>
+                    <img src={project.previewImage.src} alt={project.previewImage.alt} />
+                  </button>
+                ) : site ? <iframe title={project.name + ' website'} src={site}
                   loading="lazy" referrerPolicy="strict-origin-when-cross-origin" /> :
                   <div className="sample" onClick={showDetails}>
                     <small>{project.category.toUpperCase()}</small>
@@ -100,19 +95,17 @@ export default function ProjectPreview({ project, trigger, centered = false, onP
             </section>
             <section className="face back" inert={!details}>
               <small>PROJECT DETAILS</small>
-              <h2>{project.name}</h2><p>{project.desc}</p>
-              <h3>TECHNOLOGY STACK</h3>
-              <div className="chips">{project.tech.map((skill, index) => <span className="chip" key={index}>{skill}</span>)}</div>
+              <h2 ref={detailsTitle} tabIndex={-1}>{project.name}</h2><p>{project.desc}</p>
+              <ProjectDetails project={project} />
               <h3>PROJECT URL</h3><ProjectLink href={site} />
               <h3>GITHUB REPOSITORY</h3><ProjectLink href={git} />
-              <button id="return" className="flip" ref={backButton} onClick={() => {
+              <button id="return" className="flip" onClick={() => {
                 setDetails(false);
                 requestAnimationFrame(() => frontButton.current?.focus({ preventScroll: true }));
               }}>↶ 웹사이트 미리보기</button>
             </section>
           </div>
         </div>
-      </PreviewWindow>
-    </div>
+      </dialog>
   );
 }

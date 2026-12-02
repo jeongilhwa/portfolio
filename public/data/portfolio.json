@@ -1,6 +1,7 @@
 {
   "profile": {
     "name": "Jeong Ilhwa",
+    "portfolioTitle": "정일화 포트폴리오",
     "monogram": "ji",
     "headline": "C# · .NET 개발자",
     "handle": "@jeongilhwa",
@@ -37,6 +38,37 @@
     "stack": "C# · .NET · WEB"
   },
   "orbitalProjects": [
+    {
+      "id": "support-case-example",
+      "name": "사건·증거 관리",
+      "icon": "▧",
+      "category": "Case Management",
+      "desc": "웹과 MAUI에서 사건을 기록하고 증거 목록을 정리합니다.",
+      "previewImage": { "src": "./mind-journal.png", "alt": "사건·증거 관리 서비스의 메인 화면. 사건 기록을 시작하거나 도움받을 곳을 확인할 수 있습니다." },
+      "implementation": [
+        { "area": "웹 UI", "status": "HTML·CSS·TypeScript로 구현하고 ASP.NET Core가 정적 파일을 제공합니다." },
+        { "area": "MAUI UI", "status": "웹과 같은 정적 화면을 BlazorWebView 안에서 표시합니다." },
+        { "area": "화면 데이터", "status": "브라우저 또는 WebView의 localStorage에 임시 저장합니다." },
+        { "area": "API", "status": "ASP.NET Core API 뼈대와 상태 확인 엔드포인트를 제공합니다." },
+        { "area": "데이터베이스", "status": "PostgreSQL 연결과 support_cases 초기 모델을 구성했습니다." },
+        { "area": "웹–API 연결", "status": "아직 연결 전" },
+        { "area": "로그인·권한", "status": "아직 구현 전" },
+        { "area": "증거 원본 업로드", "status": "아직 구현 전" }
+      ],
+      "storageNote": "현재 화면에 입력한 자료는 같은 브라우저 프로필 안에서만 유지됩니다. 다른 PC나 앱과 동기화되지 않으며, 중요한 증거의 영구 보관 수단으로 사용하면 안 됩니다.",
+      "tech": [
+        { "area": "공통 화면", "name": "HTML / CSS", "version": "HTML5 / CSS3", "role": "웹과 MAUI에서 화면과 디자인을 공유합니다." },
+        { "area": "화면 동작", "name": "TypeScript", "version": "5.9 (대상 ES2022)", "role": "입력, 검색, 체크리스트와 임시 저장을 처리합니다." },
+        { "area": "웹 호스트", "name": "ASP.NET Core", "version": ".NET 10", "role": "HTTPS와 정적 UI를 제공합니다." },
+        { "area": "백엔드", "name": "ASP.NET Core Web API", "version": ".NET 10", "role": "향후 인증, 사건, 증거 API를 제공합니다." },
+        { "area": "데이터 접근", "name": "EF Core + Npgsql", "version": "Npgsql 10", "role": "PostgreSQL에 연결합니다." },
+        { "area": "앱", "name": ".NET MAUI Blazor Hybrid", "role": "Windows·Android 앱에서 화면을 호스팅하며 향후 네이티브 기능을 연결합니다." },
+        { "area": "로컬 인프라", "name": "Docker Compose", "role": "PostgreSQL과 API 컨테이너를 실행합니다." },
+        { "area": "서버 배포", "name": "Linux 컨테이너", "role": "x64 서버와 Raspberry Pi ARM64를 대상으로 배포합니다." }
+      ],
+      "url": "http://116.47.18.168:8080/",
+      "git": ""
+    },
     {
       "id": "stackatlas",
       "name": "StackAtlas",

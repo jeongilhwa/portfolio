@@ -22,7 +22,7 @@ function SiteHeader({ profile }) {
       <div className="page-width masthead-inner">
         <a className="byline" href="#projects">
           <img src={profile.portrait.src} width="42" height="42" alt="" />
-          <span><strong>{profile.name}</strong><small>{profile.headline}</small></span>
+          <span><strong>{profile.portfolioTitle ?? profile.name}</strong><small>{profile.headline}</small></span>
         </a>
         <nav aria-label="주요 메뉴">
           <a href="#projects">프로젝트</a>
@@ -82,10 +82,10 @@ export default function ProfilePage({ data }) {
   const linkedin = new URLSearchParams(window.location.search).get('view') === 'linkedin';
 
   useLayoutEffect(() => {
-    document.title = profile.name + (linkedin ? ' · 개발자 프로필' : ' · 프로젝트 포트폴리오');
+    document.title = (profile.portfolioTitle ?? profile.name) + (linkedin ? ' · 개발자 프로필' : '');
     const anchor = window.location.hash.slice(1);
     if (anchor) document.getElementById(anchor)?.scrollIntoView();
-  }, [profile.name, linkedin]);
+  }, [profile.portfolioTitle, profile.name, linkedin]);
 
   if (linkedin) return <LinkedInProfile data={data} viewSwitch={<ViewSwitch linkedin />} />;
 

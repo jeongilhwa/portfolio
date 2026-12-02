@@ -3,7 +3,7 @@ import AddProjectDialog from './AddProjectDialog';
 import ProjectPreview from './ProjectPreview';
 import './orbital.css';
 
-export default function OrbitalApp({ projects, core, embedded = false }) {
+export default function OrbitalApp({ projects, core, title, embedded = false }) {
   const [added, setAdded] = useState([]);
   const [replay, setReplay] = useState(0);
   const [selection, setSelection] = useState(null);
@@ -82,7 +82,10 @@ export default function OrbitalApp({ projects, core, embedded = false }) {
               onPointerMove={embedded ? event => queuePreview(event, project) : undefined}
               onPointerLeave={cancelHover}
               onClick={event => open(project, event.currentTarget, true)}>
-              <span className="node-label"><b>{project.icon}</b><span>{project.name}</span></span>
+              {project.previewImage
+                ? <img className="node-photo" src={project.previewImage.src} alt="" />
+                : <b aria-hidden="true">{project.icon}</b>}
+              <span className="node-label">{project.name}</span>
             </button>
           </div>
         ))}
@@ -92,7 +95,7 @@ export default function OrbitalApp({ projects, core, embedded = false }) {
       </div>
       {!allProjects.length && <p className="empty">등록된 프로젝트가 없습니다.</p>}
       {selection && <ProjectPreview key={selection.project.id} project={selection.project}
-        trigger={trigger.current} centered={embedded} onClose={closePreview}
+        trigger={trigger.current} onClose={closePreview}
         onPin={() => setSelection({ ...selection, pinned: true })} />}
     </div>
   );
@@ -102,7 +105,7 @@ export default function OrbitalApp({ projects, core, embedded = false }) {
   return (
     <main className="orbital">
       <header>
-        <span>INTERACTIVE DEVELOPER PORTFOLIO</span>
+        <span>{title}</span>
         <button id="replay" onClick={replayOrbit}>↻ Replay</button>
       </header>
       {stage}

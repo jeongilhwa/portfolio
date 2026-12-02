@@ -3,9 +3,20 @@ import { useEffect, useState } from 'react';
 const hasStrings = (object, keys) => keys.every(key => typeof object?.[key] === 'string');
 const strings = value => Array.isArray(value) && value.every(item => typeof item === 'string');
 
+function validProjectDetails(project) {
+  const { implementation, storageNote, tech } = project;
+  return (implementation === undefined || (Array.isArray(implementation)
+      && implementation.every(row => hasStrings(row, ['area', 'status']))))
+    && (storageNote === undefined || typeof storageNote === 'string')
+    && Array.isArray(tech)
+    && tech.every(item => typeof item === 'string' || (hasStrings(item, ['area', 'name', 'role'])
+      && (item.version === undefined || typeof item.version === 'string')));
+}
+
 function validPortfolio(data) {
   const profile = data?.profile;
   return hasStrings(profile, ['name', 'headline', 'monogram', 'handle', 'githubUrl', 'about'])
+    && (profile.portfolioTitle === undefined || typeof profile.portfolioTitle === 'string')
     && [profile.banner, profile.portrait].every(image => hasStrings(image, ['src', 'alt']))
     && strings(data.skills)
     && Array.isArray(data.projects)
@@ -15,7 +26,8 @@ function validPortfolio(data) {
     && hasStrings(data.orbitalCore, ['title', 'role', 'stack'])
     && Array.isArray(data.orbitalProjects)
     && data.orbitalProjects.every(item => hasStrings(item, ['id', 'name', 'category', 'desc'])
-      && strings(item.tech));
+      && (item.previewImage === undefined || hasStrings(item.previewImage, ['src', 'alt']))
+      && validProjectDetails(item));
 }
 
 export default function PortfolioData({ children }) {
