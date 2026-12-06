@@ -113,9 +113,22 @@
       "id": "devtools",
       "name": "DevTools",
       "icon": "{ }",
-      "category": "Developer Utilities",
-      "desc": "개발자 유틸리티 모음 (예시).",
-      "tech": ["C#", ".NET", "WinForms"],
+      "category": "AI Developer Tools",
+      "desc": "Codex 기반 Windows 개발 워크스페이스, 대화 내보내기, CLI 대화 변환 도구를 다룬 개인 프로젝트 모음입니다. AI 통신과 스레드 관리, 대화 데이터 처리처럼 개발 흐름을 보조하는 기능에 초점을 두었습니다.",
+      "implementation": [
+        { "area": "CodexCliDevelopMode", "status": "C#/.NET MAUI와 Blazor Hybrid로 AI 연동 Windows 개발 워크스페이스를 구성하고, Codex App Server의 JSON-RPC·stdio 통신, 스레드 관리, 승인 처리, 중단·재개 흐름을 다뤘습니다." },
+        { "area": "CodexThreadExport", "status": "대화 세션 스냅샷과 스레드를 불러오고, 세션·작성 계정·작업 폴더 정보를 표시하는 대화 관리 및 내보내기 도구를 만들었습니다." },
+        { "area": "CLI 대화 변환 도구", "status": "완료된 CLI 대화를 수집해 JSONL로 변환하고, 시간 정보가 없을 때의 대체값 처리와 변환 테스트를 구성했습니다." },
+        { "area": "설계와 검증", "status": "요구사항과 모듈 경계를 정하고 AI가 만든 구현·테스트를 검토했습니다. 승인 재시도, 서비스 수명, UI 이벤트 해제 등 검증 조건을 확인했습니다." }
+      ],
+      "tech": [
+        { "area": "애플리케이션", "name": "C# / .NET 10 / .NET MAUI", "role": "Windows 개발 워크스페이스와 앱 서비스 구성" },
+        { "area": "UI", "name": "Blazor Hybrid / WebView2", "role": "대화·진단·계정 화면과 브라우저 통합" },
+        { "area": "AI 통신", "name": "Codex App Server / JSON-RPC / stdio", "role": "프로세스 통신, 요청·응답, 스레드 및 승인 흐름 처리" },
+        { "area": "확장성", "name": "Roslyn", "role": "런타임 기능 확장 관련 기능을 개발하고 검토" },
+        { "area": "대화 데이터", "name": "JSON / JSONL", "role": "세션 스냅샷, 대화 내보내기와 CLI 데이터 변환" },
+        { "area": "검증", "name": "C# 테스트", "role": "서비스 수명, 승인 실패 후 재시도, UI 동작 조건 확인" }
+      ],
       "url": "",
       "git": ""
     },
@@ -124,8 +137,24 @@
       "name": "About Me",
       "icon": "◎",
       "category": "Software Engineer",
-      "desc": "개발 경험과 기술 역량 소개 (예시).",
-      "tech": ["C#", ".NET", "JavaScript"],
+      "desc": "C#/.NET 기반 개발자로, 전자상거래 통합 관리 소프트웨어 개발과 유지보수를 중심으로 실무 경험을 쌓았습니다. 판매 채널별 주문·상품·배송·취소·반품·교환·문의 데이터를 연동하고, 비동기 요청·동시성 제어·반복 업무 자동화·레거시 개선을 수행했습니다. 개인 프로젝트에서는 웹 애플리케이션과 AI 개발 도구를 만들며 웹·데이터베이스·컨테이너·AI 통합 영역으로 역량을 넓히고 있습니다.",
+      "implementation": [
+        { "area": "실무 개발", "status": "C#/.NET Framework와 WinForms로 전자상거래 통합 관리용 Windows 애플리케이션을 개발하고 유지보수했습니다. 신규 판매 채널과 주문·상품·배송·클레임 업무를 기존 제품에 연결했습니다." },
+        { "area": "시스템 통합", "status": "HTTP 요청과 JSON·XML·HTML 응답을 분석해 외부 데이터를 내부 업무 모델에 매핑하고, 인증·계정·주문 상태 차이를 처리했습니다." },
+        { "area": "자동화와 안정성", "status": "배송 입력 자동화와 WebView2 연동을 구현하고, async/await·SemaphoreSlim을 활용한 비동기 조회, 동시성 및 요청 간격 제어를 다뤘습니다." },
+        { "area": "레거시 개선", "status": "기존 호출 방식과 모델 호환성을 고려하면서 조회 로직을 공통화하고, 공급처별 코드를 분리하며 외부 규격 변경에 대응했습니다." },
+        { "area": "개인 프로젝트", "status": "ASP.NET Core·PostgreSQL 기반 웹 프로젝트, Docker 실행 환경, React·TypeScript UI, Codex App Server·JSON-RPC 기반 AI 개발 도구를 만들고 검증했습니다." }
+      ],
+      "tech": [
+        { "area": "주력 개발", "name": "C# / .NET Framework", "version": "실무", "role": "WinForms 업무용 앱, 외부 시스템 연동, 데이터 처리 및 유지보수" },
+        { "area": "데스크톱", "name": "WinForms / WebView2", "version": "실무", "role": "업무 화면, 브라우저 통합 및 공급처 업무 자동화" },
+        { "area": "비동기·통신", "name": "HTTP / async/await / SemaphoreSlim", "version": "실무", "role": "비동기 조회, 동시성 제어, 요청 간격과 리소스 관리" },
+        { "area": "데이터 처리", "name": "JSON / XML / HTML / SQLite", "version": "실무·프로젝트", "role": "외부 응답 분석, 직렬화, 내부 모델 매핑과 데이터 조회" },
+        { "area": "웹·데이터베이스", "name": "ASP.NET Core / EF Core / PostgreSQL", "version": "개인 프로젝트", "role": "웹 API, 관계형 데이터 모델과 데이터 접근 구성" },
+        { "area": "프런트엔드", "name": "React / TypeScript / JavaScript / CSS", "version": "개인 프로젝트", "role": "컴포넌트 기반 UI와 인터랙티브 웹 애플리케이션" },
+        { "area": "AI 개발 도구", "name": "Codex App Server / JSON-RPC / Roslyn", "version": "개인 프로젝트", "role": "AI 통신과 대화 흐름 통합, 런타임 확장 기능 개발·검토" },
+        { "area": "컨테이너·배포", "name": "Docker / Docker Compose / Linux", "version": "개인 프로젝트", "role": "앱·데이터베이스 컨테이너 구성과 실행 상태 검증" }
+      ],
       "url": "",
       "git": ""
     }
