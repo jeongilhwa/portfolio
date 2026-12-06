@@ -26,9 +26,14 @@ export default function ProjectPreview({ project, trigger, onPin, onClose }) {
   const git = webUrl(project.git);
 
   useLayoutEffect(() => {
-    if (!trigger) return;
     const dialog = windowRef.current;
     dialog.showModal();
+    if (!trigger) {
+      dialog.style.setProperty('--mx', '0px');
+      dialog.style.setProperty('--my', '0px');
+      closeButton.current.focus({ preventScroll: true });
+      return () => { if (dialog.open) dialog.close(); };
+    }
     const node = trigger.getBoundingClientRect();
     const centerX = document.documentElement.clientWidth / 2;
     const centerY = document.documentElement.clientHeight / 2;

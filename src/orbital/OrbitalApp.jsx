@@ -16,6 +16,13 @@ export default function OrbitalApp({ projects, core, title, embedded = false }) 
 
   useEffect(() => () => clearTimeout(hoverTimer.current), []);
 
+  useEffect(() => {
+    if (embedded) return;
+    const requestedId = new URLSearchParams(window.location.search).get('project');
+    const project = projects.find(item => item.id === requestedId);
+    if (project) setSelection({ project, pinned: true });
+  }, [embedded, projects]);
+
   function open(project, button, pinned) {
     cancelHover();
     trigger.current = button;

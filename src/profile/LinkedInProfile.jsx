@@ -76,12 +76,17 @@ function ProfileSection({ id, title, children }) {
 }
 
 function ProjectLink({ project }) {
+  const technologies = (project.tech ?? [])
+    .map(item => typeof item === 'string' ? item : item.name)
+    .filter(Boolean);
+
   return (
-    <a className="project" href={project.href}>
+    <a className="project" href={`./orbital-portfolio.html?project=${encodeURIComponent(project.id)}`}>
       <span className="orbit" aria-hidden="true"><i /></span>
       <span>
         <strong>{project.name}</strong>
-        <small>{project.description}</small>
+        <small>{project.category} · {project.desc}</small>
+        {technologies.length > 0 && <small className="project-tech">{technologies.join(' · ')}</small>}
       </span>
       <span className="arrow" aria-hidden="true">→</span>
     </a>
@@ -89,7 +94,7 @@ function ProjectLink({ project }) {
 }
 
 export default function LinkedInProfile({ data, viewSwitch }) {
-  const { profile, projects, skills } = data;
+  const { profile, orbitalProjects, skills } = data;
 
   return (
     <div className="linkedin-view">
@@ -100,7 +105,7 @@ export default function LinkedInProfile({ data, viewSwitch }) {
           <div className="column">
             <ProfileSection id="about" title="소개"><p>{profile.about}</p></ProfileSection>
             <ProfileSection id="projects" title="프로젝트">
-              {projects.length ? projects.map(project => (
+              {orbitalProjects.length ? orbitalProjects.map(project => (
                 <ProjectLink key={project.id} project={project} />
               )) : <p>등록된 프로젝트가 없습니다.</p>}
             </ProfileSection>

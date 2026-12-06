@@ -93,6 +93,7 @@
   .orbit i { position: absolute; background: #dbf1ff; width: 8px; height: 8px; top: 30px; left: 30px; border-radius: 50%; }
   .project strong { display: block; font-size: 17px; }
   .project small { display: block; color: var(--muted); font-size: 13px; line-height: 1.6; margin-top: 5px; word-break: keep-all; }
+  .project .project-tech { color: #315a7b; font-size: 12px; }
   .arrow { margin-left: auto; color: var(--blue); font-size: 20px; }
   .project:hover strong { color: var(--blue); text-decoration: underline; }
   @media (max-width: 730px) {
