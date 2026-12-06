@@ -6,7 +6,7 @@
     "headline": "C# · .NET 개발자",
     "handle": "@jeongilhwa",
     "githubUrl": "https://github.com/jeongilhwa",
-    "about": "C#과 .NET으로 데스크톱 애플리케이션과 웹 API를 만듭니다. 실제 업무에서 마주치는 문제를 풀기 위해 Docker와 AI 개발 도구를 활용하고, 반복되는 작업을 자동화합니다.",
+    "about": "C#/.NET 기반 소프트웨어 개발자로, 전자상거래 통합 관리용 Windows 애플리케이션을 개발하고 유지보수해 왔습니다. 여러 판매 채널의 주문·상품·배송·취소·반품 데이터를 연동하고, 반복 업무 자동화와 비동기 처리, 동시성 제어, 레거시 코드 개선을 경험했습니다. 개인 프로젝트에서는 ASP.NET Core와 PostgreSQL 기반 웹 애플리케이션, Codex App Server와 JSON-RPC를 활용한 AI 개발 도구를 만들며 개발 영역을 넓히고 있습니다.",
     "banner": {
       "src": "./banner.jfif",
       "alt": "Practical C#/.NET Developer — 데스크톱, 웹 API, Docker와 AI 기반 개발",
