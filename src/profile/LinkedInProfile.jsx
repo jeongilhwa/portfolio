@@ -82,7 +82,11 @@ function ProjectLink({ project }) {
 
   return (
     <a className="project" href={`./orbital-portfolio.html?project=${encodeURIComponent(project.id)}`}>
-      <span className="orbit" aria-hidden="true"><i /></span>
+      <span className={'orbit' + (project.previewImage ? ' has-image' : '')} aria-hidden="true">
+        {project.previewImage
+          ? <img src={project.previewImage.src} alt="" />
+          : <i />}
+      </span>
       <span>
         <strong>{project.name}</strong>
         <small>{project.category} · {project.desc}</small>
