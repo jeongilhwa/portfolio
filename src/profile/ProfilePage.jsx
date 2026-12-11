@@ -20,11 +20,12 @@ function SiteHeader({ profile }) {
   return (
     <header className="masthead">
       <div className="page-width masthead-inner">
-        <a className="byline" href="#projects">
+        <a className="byline" href="#top">
           <img src={profile.portrait.src} width="42" height="42" alt="" />
           <span><strong>{profile.portfolioTitle ?? profile.name}</strong><small>{profile.headline}</small></span>
         </a>
         <nav aria-label="주요 메뉴">
+          <a href="#case">실무 사례</a>
           <a href="#projects">프로젝트</a>
           <a href="#about">개발자 소개</a>
         </nav>
@@ -34,7 +35,7 @@ function SiteHeader({ profile }) {
   );
 }
 
-function ProjectList({ projects, title = '다른 프로젝트', id }) {
+function ProjectList({ projects, title = '개인 프로젝트', id }) {
   return (
     <section className="other-projects" id={id}>
       <h2>{title}</h2>
@@ -47,12 +48,28 @@ function ProjectList({ projects, title = '다른 프로젝트', id }) {
               <p>{project.description}</p>
             </div>
             <div className="list-actions">
-              <a href={project.href}>직접 실행 ↗</a>
+              <a href={project.href}>탐색하기 ↗</a>
               {project.sourceUrl && <a href={project.sourceUrl}>GitHub ↗</a>}
             </div>
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+function WorkCase({ workCase }) {
+  return (
+    <section className="work-case" id="case" aria-labelledby="case-title">
+      <div className="work-case-heading">
+        <p className="kicker">Professional experience</p>
+        <h2 id="case-title">{workCase.title}</h2>
+        <p>{workCase.summary}</p>
+      </div>
+      <div className="work-case-detail">
+        <h3>수행 내용</h3>
+        <ul>{workCase.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
+      </div>
     </section>
   );
 }
@@ -77,8 +94,8 @@ function Developer({ profile, skills }) {
 }
 
 export default function ProfilePage({ data }) {
-  const { profile, projects, skills, orbitalProjects, orbitalCore } = data;
-  const [featured, ...others] = projects;
+  const { profile, projects, skills, workCase } = data;
+  const orbital = projects.find(project => project.id === 'orbital-portfolio');
   const linkedin = new URLSearchParams(window.location.search).get('view') === 'linkedin';
 
   useLayoutEffect(() => {
@@ -92,11 +109,10 @@ export default function ProfilePage({ data }) {
   return (
     <>
       <SiteHeader profile={profile} />
-      <main className="page-width">
-        {featured
-          ? <FeaturedProject project={featured} orbitalProjects={orbitalProjects} orbitalCore={orbitalCore} />
-          : <section id="projects" className="feature"><div><h1>프로젝트</h1><p>등록된 프로젝트가 없습니다.</p></div></section>}
-        {others.length > 0 && <ProjectList projects={others} />}
+      <main className="page-width" id="top">
+        <FeaturedProject profile={profile} workCase={workCase} orbitalHref={orbital?.href} />
+        <WorkCase workCase={workCase} />
+        <ProjectList projects={projects} id="projects" />
         <Developer profile={profile} skills={skills} />
       </main>
     </>

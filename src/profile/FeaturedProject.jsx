@@ -1,38 +1,30 @@
 import useCardArrival from './useCardArrival.js';
-import OrbitalApp from '../orbital/OrbitalApp.jsx';
 
-export default function FeaturedProject({ project, orbitalProjects, orbitalCore }) {
+export default function FeaturedProject({ profile, workCase, orbitalHref }) {
   const { cardRef, intro } = useCardArrival();
-  const hasOrbit = project.preview === 'orbital';
+
   return (
     <>
       {intro && <div className="profile-backdrop" aria-hidden="true" />}
-      <section
-        id="projects"
-        className={'feature' + (hasOrbit ? ' with-preview' : '') + (intro ? ' arriving' : '')}
-        aria-labelledby="featured-name"
-        ref={cardRef}
-        style={intro}
-      >
+      <section className={'feature' + (intro ? ' arriving' : '')} aria-labelledby="featured-name" ref={cardRef} style={intro}>
         <div className="feature-copy">
-          <p className="kicker">Featured project</p>
-          <h1 id="featured-name">{project.name}</h1>
-          <p className="feature-description">{project.description}</p>
-          {project.technologies?.length > 0 && (
-            <ul className="project-tech" aria-label="프로젝트 기술">
-              {project.technologies.map(tech => <li key={tech}>{tech}</li>)}
-            </ul>
-          )}
+          <p className="kicker">C# / .NET Developer</p>
+          <h1 id="featured-name">{profile.name}</h1>
+          <p className="feature-role">{profile.headline}</p>
+          <p className="feature-description">{workCase.intro}</p>
           <div className="feature-actions">
-            <a className="launch" href={project.href}>직접 실행 <span aria-hidden="true">↗</span></a>
-            {project.sourceUrl && <a className="source-link" href={project.sourceUrl}>GitHub <span aria-hidden="true">↗</span></a>}
+            <a className="launch" href="#case">실무 사례 보기 <span aria-hidden="true">↓</span></a>
+            <a className="source-link" href={profile.githubUrl}>GitHub <span aria-hidden="true">↗</span></a>
+            {orbitalHref && <a className="source-link" href={orbitalHref}>Orbital 탐색 <span aria-hidden="true">↗</span></a>}
           </div>
         </div>
-        {hasOrbit && (
-          <figure className="live-preview" aria-label={project.name + ' 미리보기'}>
-            <OrbitalApp embedded projects={orbitalProjects} core={orbitalCore} />
-          </figure>
-        )}
+        <div className="case-preview" aria-label="대표 실무 사례 요약">
+          <p className="case-overline">Selected work / 실무 사례</p>
+          <h2>{workCase.title}</h2>
+          <p>{workCase.summary}</p>
+          <div className="case-meta"><span>업무 영역</span><strong>{workCase.scope}</strong></div>
+          <a href="#case">사례 자세히 보기 <span aria-hidden="true">↗</span></a>
+        </div>
       </section>
     </>
   );

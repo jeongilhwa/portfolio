@@ -20,6 +20,17 @@
       "height": 460
     }
   },
+  "workCase": {
+    "title": "판매 채널 연동과 운영 업무 개선",
+    "intro": "전자상거래 통합 관리용 Windows 애플리케이션을 개발·유지보수하며 판매 채널의 주문부터 클레임까지 이어지는 업무를 다뤘습니다.",
+    "summary": "서로 다른 판매 채널의 주문·상품·배송·취소·반품 데이터를 내부 업무 흐름에 연결하고, 반복 작업과 기존 코드를 개선한 경험입니다.",
+    "scope": "C# / .NET Framework · WinForms · 외부 시스템 연동",
+    "details": [
+      "HTTP 요청과 JSON·XML·HTML 응답을 분석해 외부 데이터를 내부 업무 모델에 매핑했습니다.",
+      "배송 입력 자동화와 WebView2 연동을 구현하고, 비동기 조회와 동시성·요청 간격 제어를 다뤘습니다.",
+      "기존 호출 방식과 모델 호환성을 고려해 조회 로직을 공통화하고 공급처별 코드를 분리했습니다."
+    ]
+  },
   "skills": ["C#", ".NET", "ASP.NET Core", "Web API", "EF Core", "Docker", "AI Tools"],
   "projects": [
     {
@@ -40,6 +51,7 @@
   "orbitalProjects": [
     {
       "id": "support-case-example",
+      "kind": "personal",
       "name": "사건·증거 관리",
       "icon": "▧",
       "category": "Case Management",
@@ -71,6 +83,7 @@
     },
     {
       "id": "stackatlas",
+      "kind": "example",
       "name": "StackAtlas",
       "icon": "⌘",
       "category": "Technology Encyclopedia",
@@ -81,6 +94,7 @@
     },
     {
       "id": "codexdesk",
+      "kind": "example",
       "name": "CodexDesk",
       "icon": "AI",
       "category": "AI-powered Workspace",
@@ -91,6 +105,7 @@
     },
     {
       "id": "jobflow",
+      "kind": "example",
       "name": "JobFlow",
       "icon": "↗",
       "category": "Job Management",
@@ -101,6 +116,7 @@
     },
     {
       "id": "orderhub",
+      "kind": "example",
       "name": "OrderHub",
       "icon": "▤",
       "category": "Order Management",
@@ -111,6 +127,7 @@
     },
     {
       "id": "devtools",
+      "kind": "personal",
       "name": "DevTools",
       "icon": "{ }",
       "category": "AI Developer Tools",
@@ -134,6 +151,7 @@
     },
     {
       "id": "about-me",
+      "kind": "profile",
       "name": "About Me",
       "icon": "◎",
       "category": "Software Engineer",

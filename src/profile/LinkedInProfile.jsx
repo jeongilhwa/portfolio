@@ -31,7 +31,7 @@ function ProfileCard({ profile }) {
                 <a className="button primary" href={profile.githubUrl}>
                   GitHub 프로필 <span aria-hidden="true">↗</span>
                 </a>
-                <a className="button" href="#projects">프로젝트 보기</a>
+                <a className="button" href="#case">실무 사례 보기</a>
               </div>
             </div>
           </div>
@@ -43,6 +43,7 @@ function ProfileCard({ profile }) {
 
 const sections = [
   { id: 'about', title: '소개' },
+  { id: 'case', title: '실무 사례' },
   { id: 'projects', title: '프로젝트' },
   { id: 'skills', title: '기술 스택', navLabel: '기술' }
 ];
@@ -89,6 +90,7 @@ function ProjectLink({ project }) {
       </span>
       <span>
         <strong>{project.name}</strong>
+        <small className="project-kind">{project.kind === 'example' ? '예시 프로젝트' : '개인 프로젝트'}</small>
         <small>{project.category} · {project.desc}</small>
         {technologies.length > 0 && <small className="project-tech">{technologies.join(' · ')}</small>}
       </span>
@@ -98,7 +100,8 @@ function ProjectLink({ project }) {
 }
 
 export default function LinkedInProfile({ data, viewSwitch }) {
-  const { profile, orbitalProjects, skills } = data;
+  const { profile, orbitalProjects, skills, workCase } = data;
+  const projects = orbitalProjects.filter(project => project.kind !== 'profile');
 
   return (
     <div className="linkedin-view">
@@ -108,8 +111,13 @@ export default function LinkedInProfile({ data, viewSwitch }) {
         <div className="cards">
           <div className="column">
             <ProfileSection id="about" title="소개"><p>{profile.about}</p></ProfileSection>
-            <ProfileSection id="projects" title="프로젝트">
-              {orbitalProjects.length ? orbitalProjects.map(project => (
+            <ProfileSection id="case" title="실무 사례">
+              <h3>{workCase.title}</h3>
+              <p>{workCase.summary}</p>
+              <ul className="case-details">{workCase.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
+            </ProfileSection>
+            <ProfileSection id="projects" title="개인 프로젝트와 예시">
+              {projects.length ? projects.map(project => (
                 <ProjectLink key={project.id} project={project} />
               )) : <p>등록된 프로젝트가 없습니다.</p>}
             </ProfileSection>

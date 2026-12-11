@@ -19,6 +19,8 @@ function validPortfolio(data) {
     && (profile.portfolioTitle === undefined || typeof profile.portfolioTitle === 'string')
     && [profile.banner, profile.portrait].every(image => hasStrings(image, ['src', 'alt']))
     && strings(data.skills)
+    && hasStrings(data.workCase, ['title', 'intro', 'summary', 'scope'])
+    && strings(data.workCase.details)
     && Array.isArray(data.projects)
     && data.projects.every(item => hasStrings(item, ['id', 'name', 'description', 'href'])
       && (item.technologies === undefined || strings(item.technologies))
@@ -26,6 +28,7 @@ function validPortfolio(data) {
     && hasStrings(data.orbitalCore, ['title', 'role', 'stack'])
     && Array.isArray(data.orbitalProjects)
     && data.orbitalProjects.every(item => hasStrings(item, ['id', 'name', 'category', 'desc'])
+      && (item.kind === undefined || ['personal', 'example', 'profile'].includes(item.kind))
       && (item.previewImage === undefined || hasStrings(item.previewImage, ['src', 'alt']))
       && validProjectDetails(item));
 }
