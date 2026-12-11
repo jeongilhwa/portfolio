@@ -10,8 +10,8 @@ function webUrl(value) {
   }
 }
 
-function ProjectLink({ href }) {
-  if (!href) return <span>미등록 (예시)</span>;
+function ProjectLink({ href, example }) {
+  if (!href) return <span>{example ? '예시 항목' : '공개 링크 없음'}</span>;
   return <a href={href} target="_blank" rel="noopener noreferrer">{href}</a>;
 }
 
@@ -69,7 +69,7 @@ export default function ProjectPreview({ project, trigger, onPin, onClose }) {
           if (closing && event.target === event.currentTarget) onClose();
         }}>
         <div className="browser">
-          <span aria-hidden="true">● ● ●</span><span className="address">{site || 'Sample preview'}</span>
+          <span aria-hidden="true">● ● ●</span><span className="address">{site || (project.kind === 'example' ? '예시 미리보기' : '프로젝트 개요 · 실제 화면 아님')}</span>
           {site && <a className="visit-site" href={site} target="_blank" rel="noopener noreferrer">
             사이트 가기 <span aria-hidden="true">↗</span>
           </a>}
@@ -86,14 +86,14 @@ export default function ProjectPreview({ project, trigger, onPin, onClose }) {
                   </button>
                 ) : site ? <iframe title={project.name + ' website'} src={site}
                   loading="lazy" referrerPolicy="strict-origin-when-cross-origin" /> :
-                  <div className="sample" onClick={showDetails}>
+                  <div className="sample">
                     <small>{project.category.toUpperCase()}</small>
                     <h2>{project.name}</h2><p>{project.desc}</p>
-                    <div className="tiles">
+                    {project.kind === 'example' && <div className="tiles">
                       {['Overview', 'Architecture', 'Features'].map((name, index) => (
                         <div key={name}><b>0{index + 1}</b>{name}</div>
                       ))}
-                    </div>
+                    </div>}
                   </div>}
               </div>
               <button id="flip" className="flip" ref={frontButton} onClick={showDetails}>↻ 프로젝트 상세 정보 보기</button>
@@ -102,12 +102,12 @@ export default function ProjectPreview({ project, trigger, onPin, onClose }) {
               <small>PROJECT DETAILS</small>
               <h2 ref={detailsTitle} tabIndex={-1}>{project.name}</h2><p>{project.desc}</p>
               <ProjectDetails project={project} />
-              <h3>PROJECT URL</h3><ProjectLink href={site} />
-              <h3>GITHUB REPOSITORY</h3><ProjectLink href={git} />
+              <h3>PROJECT URL</h3><ProjectLink href={site} example={project.kind === 'example'} />
+              <h3>GITHUB REPOSITORY</h3><ProjectLink href={git} example={project.kind === 'example'} />
               <button id="return" className="flip" onClick={() => {
                 setDetails(false);
                 requestAnimationFrame(() => frontButton.current?.focus({ preventScroll: true }));
-              }}>↶ 웹사이트 미리보기</button>
+              }}>↶ 프로젝트 미리보기</button>
             </section>
           </div>
         </div>

@@ -112,6 +112,7 @@ export default function OrbitalApp({ projects, core, title, embedded = false }) 
   return (
     <main className="orbital">
       <header>
+        <a href="./index.html">← 프로젝트 인덱스</a>
         <span>{title}</span>
         <button id="replay" onClick={replayOrbit}>↻ Replay</button>
       </header>

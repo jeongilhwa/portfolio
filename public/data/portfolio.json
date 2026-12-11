@@ -83,12 +83,18 @@
     },
     {
       "id": "stackatlas",
-      "kind": "example",
+      "kind": "personal",
       "name": "StackAtlas",
       "icon": "⌘",
-      "category": "Technology Encyclopedia",
-      "desc": "기술 스택과 프레임워크를 탐색하는 플랫폼 (예시).",
-      "tech": ["React", "TypeScript", "ASP.NET Core", "PostgreSQL"],
+      "category": "Technology & Layout Explorer",
+      "desc": "기술 카탈로그와 비교 화면, HTML 레이아웃 실험실, 다른 웹페이지에서 파일로 사용할 수 있는 그래프 모듈을 구성한 프로젝트입니다. 사용자가 배포 단위와 연결 위치를 정하고 Codex 구현을 검토했습니다.",
+      "implementation": [
+        { "area": "기술 탐색", "status": "기술 카탈로그와 비교 화면, 배치형 HTML 실험실을 확인했습니다." },
+        { "area": "레이아웃 실험", "status": "로컬 저장과 HTML 내보내기 기능을 확인했습니다." },
+        { "area": "재사용 그래프", "status": "기존 웹페이지에 파일을 복사해 쓸 수 있도록 HTML 예제·JS·CSS로 분리했습니다." },
+        { "area": "담당 범위", "status": "요구 범위와 배포 단위를 정하고 구현 결과를 검토했습니다. Codex가 수행한 구현이 포함됩니다." }
+      ],
+      "tech": ["React", "TypeScript", "Vite", "ASP.NET Core", "PostgreSQL"],
       "url": "",
       "git": ""
     },
@@ -146,6 +152,22 @@
         { "area": "대화 데이터", "name": "JSON / JSONL", "role": "세션 스냅샷, 대화 내보내기와 CLI 데이터 변환" },
         { "area": "검증", "name": "C# 테스트", "role": "서비스 수명, 승인 실패 후 재시도, UI 동작 조건 확인" }
       ],
+      "url": "",
+      "git": ""
+    },
+    {
+      "id": "mind-journal",
+      "kind": "personal",
+      "name": "Mind-Journal",
+      "icon": "◒",
+      "category": "Web & Data",
+      "desc": "기록 데이터의 관계를 검토하고 웹 앱과 DB를 ARM64 목표 장치에서 함께 실행할 조건을 마련한 프로젝트입니다. 상용 운영과 외부 접근 성공은 확인되지 않았습니다.",
+      "implementation": [
+        { "area": "데이터 모델", "status": "설계 문서에서 관계와 예시를 먼저 확인하고 스키마와 고유 제약을 구성했습니다." },
+        { "area": "실행 환경", "status": "Docker Compose와 컨테이너 상태 확인을 구성했습니다. 앱 기동과 외부 도달 가능성은 구분해 검증해야 합니다." },
+        { "area": "담당 범위", "status": "설계 문서, 가입·로그인 요구, 목표 장치와 접속 조건을 정했습니다. AI가 파일 수정·빌드·DB 확인을 수행했습니다." }
+      ],
+      "tech": ["C# / .NET", "PostgreSQL", "Npgsql", "Docker Compose", "ARM64"],
       "url": "",
       "git": ""
     },
